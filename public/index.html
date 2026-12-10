@@ -5,30 +5,323 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tombala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #f5f7fb;
+            --panel: #ffffff;
+            --border: #e5e7eb;
+            --text: #0f172a;
+            --muted: #6b7280;
+            --accent: #0ea5e9;
+            --accent-2: #f97316;
+            --shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            text-align: center;
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 20% 20%, #e0f2fe 0, rgba(224, 242, 254, 0) 25%),
+                radial-gradient(circle at 80% 0%, #ffe4d5 0, rgba(255, 228, 213, 0) 30%),
+                linear-gradient(135deg, #f8fafc, #eef2ff 45%, #fff7ed);
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 20px 48px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 28px;
+            align-items: stretch;
+            padding: 24px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: #e0f2fe;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 36px;
+            letter-spacing: -0.02em;
+        }
+
+        .lede {
+            margin: 0 0 18px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #0b253a;
+            background: linear-gradient(135deg, #fef3c7, #fef9c3);
+            border: 1px solid #fde68a;
+            box-shadow: 0 12px 24px rgba(249, 115, 22, 0.15);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(14, 165, 233, 0.18);
+            filter: brightness(1.03);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+        }
+
+        .pill-secondary {
+            background: linear-gradient(135deg, #e0f2fe, #e0f7ff);
+            border: 1px solid #bae6fd;
+            color: #0f172a;
+        }
+
+        .pill-ready {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border: 1px solid #86efac;
+            color: #14532d;
+            box-shadow: 0 12px 24px rgba(34, 197, 94, 0.15);
+        }
+
+        .status-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .status-card {
+            background: linear-gradient(135deg, #f8fafc, #eef2ff);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .status-card label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .status-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .hero-board {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(249, 115, 22, 0.08));
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .board-label {
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.01em;
+        }
+
+        .drawn-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .drawn-number {
+            min-width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #0f172a;
+            background: linear-gradient(135deg, #e0f2fe, #fdf2e9);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 10px 18px rgba(14, 165, 233, 0.12);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .panel-header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .panel-sub {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .cards-panel,
+        .selected-cards-container {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .players-panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .players-list {
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #ffffff, #f8fafc);
+        }
+
+        .player-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .player-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #e2e8f0;
+        }
+
+        .player-status {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecdd3;
+        }
+
+        .player-status.ready {
+            background: #dcfce7;
+            color: #14532d;
+            border-color: #86efac;
         }
 
         .cards-container {
             display: flex;
             flex-wrap: wrap;
+            gap: 14px;
+            padding: 16px;
             justify-content: center;
-            width: 70%;
         }
 
         .card {
             display: grid;
             grid-template-columns: repeat(9, 1fr);
             grid-template-rows: repeat(3, 1fr);
-            grid-gap: 2px;
-            width: 240px;
-            /* Reduced width */
-            margin: 10px;
-            padding: 10px;
-            border: 1px solid #000;
-            background-color: #fff;
+            gap: 3px;
+            width: 250px;
+            padding: 12px 12px 10px;
+            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #ffffff, #f8fafc);
+            border-radius: 12px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px rgba(14, 165, 233, 0.16);
         }
 
         .number,
@@ -36,104 +329,160 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 20px;
-            /* Reduced width */
-            height: 20px;
-            /* Reduced height */
-            border: 1px solid #000;
-            margin: 0;
-            text-align: center;
+            height: 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 14px;
         }
 
         .blank {
-            background-color: #f0f0f0;
-        }
-
-        .marked {
-            background-color: yellow;
-        }
-
-        .drawn-numbers {
-            margin: 20px 0;
-            width: 70%;
-        }
-
-        .drawn-number {
-            display: inline-block;
-            width: 30px;
-            height: 30px;
-            line-height: 30px;
-            border: 1px solid #000;
-            margin: 2px;
-            text-align: center;
-            background-color: #ddd;
-        }
-
-        .cinko {
-            border-color: blue;
-            background-color: lightblue;
-        }
-
-        .cift-cinko {
-            border-color: green;
-            background-color: lightgreen;
-        }
-
-        .tombala {
-            border-color: red;
-            background-color: lightcoral;
+            background: #eef2ff;
+            color: #94a3b8;
         }
 
         .card-owner {
             font-size: 12px;
-            color: gray;
+            color: var(--muted);
             grid-column: span 9;
-            /* Span the entire row */
             text-align: center;
+            padding-top: 6px;
         }
 
-        .reset-user {
-            margin-top: 20px;
+        .marked {
+            background: linear-gradient(135deg, #f97316, #fdba74);
+            color: #0f172a;
+            border-color: #fb923c;
+        }
+
+        .cinko {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+        }
+
+        .cift-cinko {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+        }
+
+        .tombala {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.3);
         }
 
         .selected-cards-container {
-            position: fixed;
-            right: 0;
-            top: 0;
-            width: 300px;
-            height: 100%;
+            position: sticky;
+            top: 18px;
+            max-height: calc(100vh - 64px);
             overflow-y: auto;
-            background-color: #f9f9f9;
-            border-left: 1px solid #ccc;
-            padding: 10px;
+            padding-bottom: 12px;
         }
 
         .selected-card {
-            margin-bottom: 10px;
-            background-color: #d3d3d3;
-            /* Dark background color for selected cards */
+            margin: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.14);
+        }
+
+        .selected-card .card-owner {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .selected-card .number,
+        .selected-card .blank {
+            border-color: #cbd5e1;
+            background: #fff;
+        }
+
+        .selected-card .number.marked {
+            background: linear-gradient(135deg, #f97316, #fdba74);
+            color: #0f172a;
+            border-color: #fb923c;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .selected-cards-container {
+                position: relative;
+                top: 0;
+                max-height: none;
+            }
         }
     </style>
 </head>
 
 <body>
-    <h1>Tombala</h1>
-    <button onclick="startGame()">Oyunu Başlat</button>
-    <button onclick="drawNumber()">Taş Çek</button>
-    <div id="drawnNumber"></div>
-    <div id="drawnNumbers" class="drawn-numbers"></div>
-    <div id="remainingStones">Kalan Taş Sayısı: 90</div>
-    <!-- <button onclick="generateCard()">Kart Üret</button> -->
-    <button onclick="loadCards()">Kartları Yükle</button>
-    <button onclick="resetGame()">Reset</button>
-    <button onclick="resetUser()" class="reset-user">Reset User</button>
-    <button onclick="loadOtherClientsCards()">Diğer Kullanıcıların Kartlarını Yükle</button>
-    <div id="cards" class="cards-container"></div>
-    <div id="legend">
-        <!-- ...existing code... -->
-    </div>
-    <div id="selectedCardsContainer" class="selected-cards-container">
-        <h2>Seçilen Kartlar</h2>
+    <div class="page">
+        <div class="hero">
+            <div>
+                <div class="eyebrow">Gerçek Zamanlı Tombala</div>
+                <h1>Tombala</h1>
+                <p class="lede">Kartları seç, oyunu başlat, çekilen taşları canlı izle. Çinko, Çift Çinko ve Tombala anında vurgulanır.</p>
+                <div class="actions">
+                    <button id="startBtn" onclick="startGame()">Oyunu Başlat</button>
+                    <button onclick="drawNumber()" class="pill-secondary">Taş Çek</button>
+                    <button onclick="loadCards()">Kartları Yükle</button>
+                    <button onclick="resetGame()" class="pill-secondary">Reset</button>
+                    <button onclick="resetUser()" class="pill-secondary">Reset User</button>
+                    <button onclick="loadOtherClientsCards()">Diğer Kullanıcıların Kartlarını Yükle</button>
+                    <button id="readyBtn" class="pill-ready" onclick="toggleReady()">Hazırım</button>
+                </div>
+                <div class="status-row">
+                    <div class="status-card">
+                        <label>Çekilen Taş</label>
+                        <div id="drawnNumber" class="status-value">-</div>
+                    </div>
+                    <div class="status-card">
+                        <label>Kalan Taş</label>
+                        <div id="remainingStones" class="status-value">Kalan Taş Sayısı: 90</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-board">
+                <div class="board-label">Çekilen Taşlar</div>
+                <div id="drawnNumbers" class="drawn-numbers"></div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="cards-panel">
+                <div class="panel-header">
+                    <h2>Kartlar</h2>
+                    <div class="panel-sub">Kartları yükleyin, seçin ve oyuna hazırlanın.</div>
+                </div>
+                <div id="cards" class="cards-container"></div>
+            </div>
+
+            <div class="side-stack">
+                <div class="players-panel">
+                    <div class="panel-header">
+                        <h2>Oyuncular</h2>
+                        <div class="panel-sub">Bağlı oyuncular ve hazır durumu.</div>
+                    </div>
+                    <div id="playersList" class="players-list"></div>
+                </div>
+
+                <div id="selectedCardsContainer" class="selected-cards-container">
+                    <div class="panel-header">
+                        <h2>Seçilen Kartlar</h2>
+                        <div class="panel-sub">Oyun başlamadan önce seçilen kartlar burada.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -144,20 +493,44 @@
         let ciftCinkoAchieved = false;
         let playerName = sessionStorage.getItem('playerName');
         let isGameStarter = false;
+        let clientId = null;
+        let players = [];
+        let isReady = false;
+        let isSpectator = false;
 
         const ws = new WebSocket('ws://' + window.location.host);
 
         ws.onmessage = (event) => {
             const data = JSON.parse(event.data);
             if (data.type === 'init') {
+                clientId = data.clientId;
+                isSpectator = data.spectator || false;
                 drawnNumbers = data.drawnNumbers;
                 cinkoAchieved = data.cinkoAchieved;
                 ciftCinkoAchieved = data.ciftCinkoAchieved;
                 gameStarted = data.gameStarted;
+                players = data.players || [];
+                isReady = (players.find((p) => p.id === clientId)?.ready) || false;
+                renderPlayers();
+                updateReadyButtonUI();
+                updateStartButtonState();
                 updateDrawnNumbers();
                 updateRemainingStones();
                 markDrawnNumbersOnCards();
-                loadOtherClientsCards(); // Load other clients' selected cards on init
+                loadOtherClientsCards();
+                updateSpectatorUI();
+                if (isSpectator) {
+                    alert('Şu anda bir oyun devam ediyor. İzleyici olarak katıldınız.');
+                }
+                if (playerName) {
+                    sendPlayerName();
+                }
+            } else if (data.type === 'players') {
+                players = data.players || [];
+                isReady = (players.find((p) => p.id === clientId)?.ready) || false;
+                renderPlayers();
+                updateReadyButtonUI();
+                updateStartButtonState();
             } else if (data.type === 'drawNumber') {
                 drawnNumbers = data.drawnNumbers;
                 document.getElementById('drawnNumber').innerText = "Çekilen Taş: " + data.number;
@@ -166,11 +539,13 @@
                 markDrawnNumbersOnCards();
             } else if (data.type === 'startGame') {
                 gameStarted = true;
+                isGameStarter = data.starterId === clientId;
                 disableCardActions();
                 const cardsContainer = document.getElementById('cards');
-                cardsContainer.innerHTML = ''; // Remove the cards in the center
+                cardsContainer.innerHTML = '';
+                updateStartButtonState();
             } else if (data.type === 'resetGame') {
-                resetGame();
+                resetGame(true);
             } else if (data.type === 'alert') {
                 alert(data.message);
             } else if (data.type === 'newCard') {
@@ -217,13 +592,20 @@
                 alert("Oyun başlamadan önce en az bir kart seçmelisiniz!");
                 return;
             }
+            if (!isReady) {
+                alert("Önce hazır olmalısınız.");
+                return;
+            }
+            if (!allPlayersReady()) {
+                alert("Tüm oyuncular hazır olana kadar oyun başlayamaz.");
+                return;
+            }
             if (confirm("Oyunu başlatmak istediğinize emin misiniz?")) {
                 const selectedCardData = selectedCards.map(card => {
                     const cardNumbers = Array.from(card.children).map(cell => cell.innerText ? parseInt(cell.innerText, 10) : null);
                     return { cardId: card.dataset.cardId, cardNumbers, ownerName: playerName };
                 });
                 ws.send(JSON.stringify({ type: 'startGame', selectedCards: selectedCardData }));
-                isGameStarter = true;
             }
         }
 
@@ -239,14 +621,43 @@
             ws.send(JSON.stringify({ type: 'drawNumber' }));
         }
 
-        function resetGame() {
-            if (!isGameStarter) {
-                alert("Sadece oyunu başlatan oyunu resetleyebilir!");
-                return;
-            }
-            if (confirm("Oyunu sıfırlamak istediğinize emin misiniz?")) {
+        function resetGame(skipConfirm = false) {
+            if (!skipConfirm) {
+                if (!isGameStarter) {
+                    alert("Sadece oyunu başlatan oyunu resetleyebilir!");
+                    return;
+                }
+                if (!confirm("Oyunu sıfırlamak istediğinize emin misiniz?")) {
+                    return;
+                }
                 ws.send(JSON.stringify({ type: 'resetGame' }));
             }
+            // Yerel durumu temizle
+            drawnNumbers = [];
+            cinkoAchieved = false;
+            ciftCinkoAchieved = false;
+            gameStarted = false;
+            selectedCards = [];
+            isGameStarter = false;
+            isReady = false;
+            updateReadyButtonUI();
+            updateStartButtonState();
+            document.getElementById('drawnNumber').innerText = '-';
+            document.getElementById('drawnNumbers').innerHTML = '';
+            document.getElementById('remainingStones').innerText = "Kalan Taş Sayısı: 90";
+            document.getElementById('cards').innerHTML = '';
+            const selectedCardsContainer = document.getElementById('selectedCardsContainer');
+            if (selectedCardsContainer) {
+                const savedHeader = selectedCardsContainer.querySelector('.panel-header');
+                selectedCardsContainer.innerHTML = '';
+                if (savedHeader) {
+                    selectedCardsContainer.appendChild(savedHeader);
+                }
+            }
+            const numberCells = document.querySelectorAll('.number-table td');
+            numberCells.forEach(cell => {
+                cell.className = '';
+            });
         }
 
         function updateDrawnNumbers() {
@@ -266,7 +677,7 @@
         }
 
         function markDrawnNumbersOnCards() {
-            const cards = document.querySelectorAll('.card .number');
+            const cards = document.querySelectorAll('.card .number, .selected-card .number');
             cards.forEach(cell => {
                 const number = parseInt(cell.innerText, 10);
                 if (drawnNumbers.includes(number)) {
@@ -275,10 +686,92 @@
             });
         }
 
+        function renderPlayers() {
+            const list = document.getElementById('playersList');
+            if (!list) return;
+            list.innerHTML = '';
+            players.forEach((p) => {
+                const row = document.createElement('div');
+                row.className = 'player-row';
+
+                const meta = document.createElement('div');
+                meta.className = 'player-meta';
+
+                const dot = document.createElement('span');
+                dot.className = 'player-dot';
+                dot.style.backgroundColor = p.color || '#0ea5e9';
+
+                const name = document.createElement('span');
+                name.textContent = p.name + (p.id === clientId ? ' (Ben)' : '') + (p.spectator ? ' [İzleyici]' : '');
+
+                meta.appendChild(dot);
+                meta.appendChild(name);
+
+                const status = document.createElement('div');
+                status.className = 'player-status' + (p.ready ? ' ready' : '');
+                status.textContent = p.ready ? 'Hazır' : 'Hazır Değil';
+
+                row.appendChild(meta);
+                row.appendChild(status);
+                list.appendChild(row);
+            });
+        }
+
+        function allPlayersReady() {
+            return players.length > 0 && players.every((p) => p.ready);
+        }
+
+        function updateReadyButtonUI() {
+            const btn = document.getElementById('readyBtn');
+            if (!btn) return;
+            btn.textContent = isReady ? 'Hazırım (Onaylandı)' : 'Hazırım';
+            btn.classList.toggle('pill-ready', isReady);
+        }
+
+        function updateStartButtonState() {
+            const btn = document.getElementById('startBtn');
+            if (!btn) return;
+            btn.disabled = gameStarted || !allPlayersReady();
+        }
+
+        function toggleReady() {
+            if (isSpectator) {
+                alert('İzleyiciler hazır olamaz.');
+                return;
+            }
+            askForPlayerName();
+            isReady = !isReady;
+            updateReadyButtonUI();
+            ws.send(JSON.stringify({ type: 'setReady', ready: isReady }));
+            updateStartButtonState();
+        }
+
+        function updateSpectatorUI() {
+            const readyBtn = document.getElementById('readyBtn');
+            const startBtn = document.getElementById('startBtn');
+            if (isSpectator) {
+                if (readyBtn) readyBtn.disabled = true;
+                if (startBtn) startBtn.disabled = true;
+            }
+        }
+
         function askForPlayerName() {
             if (!playerName) {
-                playerName = prompt("Please enter your name:");
-                sessionStorage.setItem('playerName', playerName);
+                playerName = prompt("Lütfen isminizi girin:");
+                if (playerName && playerName.trim()) {
+                    playerName = playerName.trim();
+                    sessionStorage.setItem('playerName', playerName);
+                    sendPlayerName();
+                } else {
+                    playerName = null;
+                    askForPlayerName(); // Boş isim girilirse tekrar sor
+                }
+            }
+        }
+
+        function sendPlayerName() {
+            if (ws.readyState === WebSocket.OPEN && playerName) {
+                ws.send(JSON.stringify({ type: 'setName', name: playerName }));
             }
         }
 
@@ -330,11 +823,14 @@
             card.onclick = () => selectCard(card);
             document.getElementById('cards').appendChild(card);
 
-            // Send card data to server
-            ws.send(JSON.stringify({ type: 'newCard', cardId: card.dataset.cardId, cardNumbers, ownerName: playerName }));
+            // Kart sadece istemci tarafında oluşturulur; sunucuya gereksiz mesaj gönderilmez.
         }
 
         function selectCard(card) {
+            if (isSpectator) {
+                alert('İzleyiciler kart seçemez.');
+                return;
+            }
             const selectedCardsContainer = document.getElementById('selectedCardsContainer');
             if (selectedCards.includes(card)) {
                 selectedCards = selectedCards.filter(c => c !== card);
@@ -413,6 +909,9 @@
             card.appendChild(ownerDiv);
 
             selectedCardsContainer.appendChild(card);
+
+            // Yeni eklenen kartları da işaretle
+            markDrawnNumbersOnCards();
         }
 
         function removeCardFromSelectedContainer(cardId) {
@@ -443,7 +942,12 @@
                 alert("Oyun başladıktan sonra kartları yükleyemezsiniz!");
                 return;
             }
+            if (isSpectator) {
+                alert("İzleyiciler kart yükleyemez.");
+                return;
+            }
             askForPlayerName();
+            sendPlayerName();
             const response = await fetch('cards.json');
             const cardsData = await response.json();
             const cardsContainer = document.getElementById('cards');
@@ -470,8 +974,7 @@
                 card.onclick = () => selectCard(card);
                 cardsContainer.appendChild(card);
 
-                // Send card data to server
-                ws.send(JSON.stringify({ type: 'newCard', cardId, cardNumbers, ownerName: '' }));
+                // Kartlar sadece istemci tarafında yüklenir; sunucuya gereksiz mesaj gönderilmez.
             });
         }
 
@@ -482,7 +985,7 @@
 
             Object.values(cardsData).forEach(cardData => {
                 const card = document.createElement('div');
-                card.className = 'selected-card';
+                card.className = 'selected-card card';
                 card.dataset.cardId = cardData.cardId;
                 cardData.cardNumbers.forEach(num => {
                     const cell = document.createElement('div');
@@ -500,6 +1003,9 @@
 
                 selectedCardsContainer.appendChild(card);
             });
+
+            // Çekilmiş taşlar varsa yüklenen kartlarda da işaretle
+            markDrawnNumbersOnCards();
         }
 
         function resetUser() {
